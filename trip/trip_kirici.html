@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Zeykuşum 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffccd5, #ffe5ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  max-width: 400px;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Mektup */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#paper {
+  background: #fff0f5;
+  padding: 35px;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 15px;
+  font-style: italic;
+  line-height: 1.6;
+  animation: open 0.7s ease;
+}
+
+@keyframes open {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#photo img {
+  width: 280px;
+  margin-top: 20px;
+  border-radius: 18px;
+  box-shadow: 0 0 20px rgba(255,105,180,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <h2 id="text">Zeykuşum 💖 Tıkla</h2>
+  <button id="btn">Tıkla</button>
+</div>
+
+<audio id="music" src="muzik.mp3"></audio>
+
+<script>
+const messages = [
+  "Seni çok seviyorum ❤️",
+  "Zeykuşum 🐥💖",
+  "Beni affet 😘",
+  "Balışım 💕",
+  "Hayatımın anlamı 🌸",
+  "İyi ki varsın 🤍",
+  "Berkuş seni çok seviyor 💘"
+];
+
+let i = 0;
+const text = document.getElementById("text");
+const btn = document.getElementById("btn");
+
+btn.onclick = () => {
+  if (i < messages.length) {
+    text.innerText = messages[i];
+    i++;
+  } else {
+    btn.innerText = "Sana bir hediyem var 🎁";
+    btn.onclick = openLetter;
+  }
+};
+
+function openLetter() {
+  document.getElementById("box").remove();
+  document.getElementById("music").play();
+
+  document.body.insertAdjacentHTML("beforeend", `
+    <div id="overlay">
+      <div id="paper">
+        <h2>Zeykuşum 💌</h2>
+        <p>
+          Seni çok seviyorum…<br><br>
+          Hayatıma girdiğin andan beri her şey daha güzel.<br>
+          Gülüşün, sesin, varlığın…<br><br>
+          Beni affet Balişim.<br>
+          İyi ki varsın, iyi ki benimsin.<br><br>
+          Berkuş 💖
+        </p>
+        <div id="photo">
+          <img id="img" src="fotograflar/1.jpg">
+        </div>
+      </div>
+    </div>
+  `);
+
+  startPhotos();
+}
+
+let p = 1;
+function startPhotos() {
+  setInterval(() => {
+    p++;
+    if (p > 25) p = 1;
+    document.getElementById("img").src = `fotograflar/${p}.jpg`;
+  }, 400);
+}
+</script>
+
+</body>
+</html>
